@@ -4,9 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cầu Vồng Tri Thức</title>
+<title>Cầu Vồng Tri Thức - Học vui mỗi ngày</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --purple: #8065c9;
+  --pink: #ff9dbb;
+  --blue: #8ac9f5;
+  --yellow: #ffdc83;
+  --green: #9edfc1;
+  --ink: #4b4567;
+  --white: #fff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -14,389 +26,924 @@
 }
 
 body {
-  font-family: "Arial", sans-serif;
-  background: #f5f8ff;
-  color: #35446a;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #fff1f7 0, transparent 30%),
+    radial-gradient(circle at 90% 20%, #e8f6ff 0, transparent 30%),
+    linear-gradient(135deg, #fffaf0, #f7f1ff);
+  min-height: 100vh;
+}
+
+button, a {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 header {
-  background: linear-gradient(120deg,#79c9ff,#c9a8ff,#ffb8d0);
-  padding: 25px 7%;
-  border-radius: 0 0 35px 35px;
-  text-align: center;
-  color: white;
-}
-
-.logo {
-  font-size: 55px;
-}
-
-header h1 {
-  font-size: 32px;
-  margin: 10px;
-}
-
-header p {
-  font-size: 17px;
-}
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 30px auto;
-}
-
-.welcome {
-  background: white;
-  padding: 25px;
-  border-radius: 22px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  box-shadow: 0 5px 18px #dce5f5;
-}
-
-.owl {
-  font-size: 85px;
-}
-
-.welcome h2 {
-  color: #8065cf;
-  margin-bottom: 10px;
-}
-
-h2.section {
-  margin: 35px 0 20px;
-  color: #6b64bd;
-}
-
-.grades {
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
+  justify-content: space-between;
+  padding: 18px 7%;
   gap: 15px;
 }
 
-.grade {
-  border: none;
-  border-radius: 20px;
-  padding: 20px 8px;
-  cursor: pointer;
-  transition: .2s;
-  color: #405078;
-  font-size: 17px;
-  font-weight: bold;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--purple);
 }
 
-.grade:hover {
-  transform: translateY(-6px);
+.logo-icon {
+  font-size: 36px;
 }
 
-.grade span {
-  display: block;
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
-.g1 {background:#fff0ca;}
-.g2 {background:#dff3ff;}
-.g3 {background:#e2f7dc;}
-.g4 {background:#ffe2f0;}
-.g5 {background:#eae2ff;}
-
-.subjects {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-
-.subject {
+.sound-toggle {
+  border: 0;
   background: white;
-  border-radius: 20px;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 4px 15px #e1e7f5;
-  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 30px;
+  color: var(--purple);
+  font-weight: 800;
+  box-shadow: 0 4px 12px #8874b522;
 }
 
-.subject:hover {
-  transform: translateY(-4px);
-}
-
-.subject .icon {
-  font-size: 42px;
-}
-
-.subject h3 {
-  margin: 10px;
-  color: #7167c6;
-}
-
-.subject p {
-  font-size: 14px;
-  color: #78839c;
-}
-
-.panel {
-  background: white;
-  margin-top: 30px;
-  border-radius: 22px;
-  padding: 25px;
-  display: none;
-}
-
-.panel h2 {
-  color: #8065cf;
-  margin-bottom: 15px;
-}
-
-.question {
-  font-size: 19px;
-  line-height: 1.6;
-  margin: 15px 0;
-}
-
-.answer {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  border: 2px solid #e4ddff;
-  background: #f8f5ff;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 16px;
+.hero {
+  max-width: 1100px;
+  margin: 25px auto 35px;
+  padding: 30px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
   text-align: left;
 }
 
-.answer:hover {
-  background: #eee8ff;
+.owl {
+  width: 230px;
+  height: 230px;
+  border-radius: 45% 45% 40% 40%;
+  background: linear-gradient(145deg, #c7a8f4, #9273d0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 125px;
+  box-shadow: 0 18px 0 #7255ae, 0 25px 35px #9273d044;
+  animation: float 3s ease-in-out infinite;
+  flex-shrink: 0;
 }
 
-#result {
-  margin-top: 15px;
-  font-weight: bold;
-  color: #398c6a;
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.tag {
+  display: inline-block;
+  background: #ffe5ef;
+  color: #d76b9a;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  color: var(--purple);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  font-weight: 900;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #a78ae9, #8065c9);
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #624aa8;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+}
+
+main {
+  max-width: 1100px;
+  padding: 0 20px 50px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--purple);
+  font-size: 28px;
+  font-weight: 900;
+  margin: 35px 0 8px;
+}
+
+.section-desc {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #8a83a1;
+}
+
+.class-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.class-btn {
+  width: 65px;
+  height: 65px;
+  border: 3px solid white;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--purple);
+  font-size: 21px;
+  font-weight: 900;
+  box-shadow: 0 5px 12px #8065c922;
+  transition: .2s;
+}
+
+.class-btn.active {
+  background: var(--purple);
+  color: white;
+  transform: translateY(-5px);
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.subject-card {
+  border: 4px solid white;
+  border-radius: 28px;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px #6e5a9d16;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.subject-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+}
+
+.subject-card .emoji {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.subject-card h3 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.subject-card p {
+  font-size: 14px;
+  color: #77718d;
+}
+
+.math-card { background: #fff0c9; }
+.viet-card { background: #ffe5ef; }
+.english-card { background: #e2f4ff; }
+
+.quiz-box {
+  display: none;
+  background: white;
+  border-radius: 30px;
+  padding: 28px;
+  max-width: 760px;
+  margin: 35px auto;
+  box-shadow: 0 12px 35px #8065c922;
+  border: 4px solid #eee7ff;
+}
+
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quiz-top h2 {
+  color: var(--purple);
+}
+
+.score {
+  background: #fff0c9;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-weight: 900;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 20px;
+  background: #eeeaf7;
+  overflow: hidden;
+  margin: 15px 0 22px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff9dbb, #9b80e1);
+  transition: .3s;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  padding: 15px;
+  background: #f7f3ff;
+  border: 2px solid #e7defb;
+  border-radius: 17px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.option:hover:not(:disabled) {
+  background: #eee5ff;
+  transform: translateY(-2px);
+}
+
+.option.correct {
+  background: #d8f6e5;
+  border-color: #64c894;
+  color: #267b4b;
+}
+
+.option.wrong {
+  background: #ffe2e8;
+  border-color: #ee8ba4;
+  color: #b33f60;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 35px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 17px;
+  margin: 18px 0;
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  border: 0;
+  background: #f0ebfa;
+  color: var(--purple);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-weight: 900;
+}
+
+.youtube-section {
+  margin: 45px auto 20px;
+  max-width: 850px;
+}
+
+.youtube-card {
+  border-radius: 32px;
+  padding: 35px 22px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff0f5, #e9f5ff, #fff8df);
+  border: 4px solid white;
+  box-shadow: 0 12px 30px #8065c922;
+}
+
+.youtube-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ff3333;
+  color: white;
+  font-size: 36px;
+  margin: 0 auto 15px;
+}
+
+.youtube-card h2 {
+  font-size: 26px;
+  color: #6652a5;
+  margin-bottom: 10px;
+}
+
+.youtube-card p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.youtube-button {
+  display: inline-block;
+  background: #ed3030;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #bd2424;
+  transition: .2s;
+}
+
+.youtube-button:hover {
+  transform: translateY(-3px);
 }
 
 footer {
-  background: #c7b5f4;
-  color: white;
   text-align: center;
-  padding: 25px;
-  margin-top: 40px;
-  border-radius: 30px 30px 0 0;
+  padding: 25px 15px;
+  color: #8a83a1;
+  font-size: 14px;
 }
 
-@media(max-width:650px) {
-  .grades {
-    grid-template-columns: repeat(2,1fr);
-  }
-  .subjects {
-    grid-template-columns: 1fr 1fr;
-  }
-  .welcome {
-    flex-direction: column;
-    text-align: center;
-  }
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #fff0f7, #e9f4ff, #fff8e6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: opacity .5s, visibility .5s;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  max-width: 480px;
+  width: 100%;
+  background: white;
+  border-radius: 35px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px #8065c933;
+  border: 5px solid white;
+}
+
+.welcome-owl {
+  font-size: 105px;
+  animation: float 2s infinite;
+}
+
+.welcome-card h1 {
+  color: var(--purple);
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.welcome-card p {
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+@media(max-width: 700px) {
+  header { padding: 15px 5%; }
+  .hero { text-align: center; margin-top: 10px; }
+  .owl { width: 170px; height: 170px; font-size: 90px; }
+  .subject-grid { grid-template-columns: 1fr; }
+  .options { grid-template-columns: 1fr; }
+  .quiz-box { padding: 20px 15px; }
+  .question { font-size: 19px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">🦉🌈</div>
-  <h1>CẦU VỒNG TRI THỨC</h1>
-  <p>Học vui mỗi ngày – Khám phá thế giới cùng Cú Thông Thái!</p>
-</header>
-
-<div class="container">
-
-  <div class="welcome">
-    <div class="owl">🦉</div>
-    <div>
-      <h2>Xin chào, nhà thám hiểm nhí!</h2>
-      <p>
-        Tớ là Cú Thông Thái. Hãy cùng tớ bước vào
-        hành trình khám phá tri thức nhé!
-      </p>
-      <p style="margin-top:10px">
-        ⭐ Học tập vui vẻ – 🌟 Tự tin khám phá!
-      </p>
-    </div>
-  </div>
-
-  <h2 class="section">🌈 Em đang học lớp mấy?</h2>
-
-  <div class="grades">
-    <button class="grade g1" onclick="chooseGrade(1)">
-      <span>🌻</span>LỚP 1
-    </button>
-    <button class="grade g2" onclick="chooseGrade(2)">
-      <span>🐳</span>LỚP 2
-    </button>
-    <button class="grade g3" onclick="chooseGrade(3)">
-      <span>🌳</span>LỚP 3
-    </button>
-    <button class="grade g4" onclick="chooseGrade(4)">
-      <span>🦋</span>LỚP 4
-    </button>
-    <button class="grade g5" onclick="chooseGrade(5)">
-      <span>🚀</span>LỚP 5
+<!-- MÀN HÌNH CHÀO -->
+<div class="welcome-screen" id="welcome">
+  <div class="welcome-card">
+    <div class="welcome-owl">🦉</div>
+    <h1>Xin chào các bạn nhỏ!</h1>
+    <p>
+      Cú Thông Thái đang chờ các em khám phá
+      thế giới tri thức đầy màu sắc.
+      Sẵn sàng học vui mỗi ngày chưa nào?
+    </p>
+    <button class="primary-btn" onclick="startJourney()">
+      🌈 BẮT ĐẦU HÀNH TRÌNH
     </button>
   </div>
-
-  <h2 class="section" id="gradeTitle">
-    📚 Góc học tập của em
-  </h2>
-
-  <div class="subjects">
-    <div class="subject" onclick="openSubject('Toán học')">
-      <div class="icon">🔢</div>
-      <h3>Toán học</h3>
-      <p>Khám phá những con số kỳ diệu</p>
-    </div>
-
-    <div class="subject" onclick="openSubject('Tiếng Việt')">
-      <div class="icon">📖</div>
-      <h3>Tiếng Việt</h3>
-      <p>Đọc hay – Viết đẹp – Dùng từ giỏi</p>
-    </div>
-
-    <div class="subject" onclick="openSubject('Tiếng Anh')">
-      <div class="icon">🔤</div>
-      <h3>Tiếng Anh</h3>
-      <p>Học từ mới mỗi ngày</p>
-    </div>
-
-    <div class="subject" onclick="openSubject('Tự nhiên và Xã hội')">
-      <div class="icon">🌱</div>
-      <h3>Tự nhiên và Xã hội</h3>
-      <p>Khám phá cuộc sống quanh em</p>
-    </div>
-
-    <div class="subject" onclick="openSubject('Khoa học')">
-      <div class="icon">🔬</div>
-      <h3>Khoa học</h3>
-      <p>Thí nghiệm và khám phá</p>
-    </div>
-
-    <div class="subject" onclick="openSubject('Lịch sử và Địa lí')">
-      <div class="icon">🌍</div>
-      <h3>Lịch sử và Địa lí</h3>
-      <p>Du hành qua mọi miền đất nước</p>
-    </div>
-  </div>
-
-  <div class="panel" id="panel">
-    <h2 id="panelTitle">Bài học</h2>
-    <p id="panelText"></p>
-    <div id="quiz"></div>
-    <div id="result"></div>
-  </div>
-
 </div>
 
+<header>
+  <div class="logo">
+    <span class="logo-icon">🌈</span>
+    <span>CẦU VỒNG TRI THỨC</span>
+  </div>
+  <button class="sound-toggle" id="soundBtn" onclick="toggleSound()">
+    🔊 Âm thanh: Bật
+  </button>
+</header>
+
+<section class="hero">
+  <div class="owl">🦉</div>
+  <div class="hero-content">
+    <div class="tag">✨ HỌC VUI - KHÁM PHÁ - SÁNG TẠO</div>
+    <h1>Chào mừng đến với Cầu Vồng Tri Thức!</h1>
+    <p>
+      Cùng Cú Thông Thái khám phá những bài học thú vị.
+      Mỗi ngày học thêm một điều mới,
+      mỗi câu trả lời đúng là một ngôi sao!
+    </p>
+    <button class="primary-btn" onclick="goToLearning()">
+      🚀 Khám phá ngay
+    </button>
+  </div>
+</section>
+
+<main id="learning">
+  <h2 class="section-title">🎒 Em đang học lớp mấy?</h2>
+  <p class="section-desc">Chọn lớp để bắt đầu hành trình học tập nhé!</p>
+
+  <div class="class-list">
+    <button class="class-btn active" onclick="chooseClass(1,this)">1</button>
+    <button class="class-btn" onclick="chooseClass(2,this)">2</button>
+    <button class="class-btn" onclick="chooseClass(3,this)">3</button>
+    <button class="class-btn" onclick="chooseClass(4,this)">4</button>
+    <button class="class-btn" onclick="chooseClass(5,this)">5</button>
+  </div>
+
+  <h2 class="section-title">📚 Em muốn học môn nào?</h2>
+  <p class="section-desc">Chọn một môn học để thử sức nhé!</p>
+
+  <div class="subject-grid">
+    <div class="subject-card math-card" onclick="openQuiz('math')">
+      <div class="emoji">🔢</div>
+      <h3>Toán học</h3>
+      <p>Khám phá những con số kỳ thú</p>
+    </div>
+
+    <div class="subject-card viet-card" onclick="openQuiz('viet')">
+      <div class="emoji">📖</div>
+      <h3>Tiếng Việt</h3>
+      <p>Vui học từ ngữ và câu văn</p>
+    </div>
+
+    <div class="subject-card english-card" onclick="openQuiz('english')">
+      <div class="emoji">🌍</div>
+      <h3>Tiếng Anh</h3>
+      <p>Khám phá thế giới ngôn ngữ</p>
+    </div>
+  </div>
+
+  <!-- KHU VỰC TRÒ CHƠI -->
+  <section class="quiz-box" id="quizBox">
+    <div class="quiz-top">
+      <h2 id="quizTitle">Trò chơi học tập</h2>
+      <div class="score">⭐ Điểm: <span id="score">0</span></div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p id="question" class="question"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="quiz-actions">
+      <button class="primary-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">
+        Câu tiếp theo ➜
+      </button>
+      <button class="secondary-btn" onclick="closeQuiz()">
+        ← Chọn môn khác
+      </button>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section class="youtube-section">
+    <div class="youtube-card">
+      <div class="youtube-icon">▶</div>
+      <h2>📺 Góc video học tập</h2>
+      <p>
+        Cùng Cú Thông Thái khám phá những video học tập
+        thú vị trên kênh YouTube Cầu Vồng Tri Thức nhé!
+      </p>
+      <a
+        href="https://www.youtube.com/@Cauvongtrithuc-r6b"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="youtube-button"
+      >
+        ▶ KHÁM PHÁ KÊNH YOUTUBE
+      </a>
+    </div>
+  </section>
+</main>
+
 <footer>
-  🦉 CẦU VỒNG TRI THỨC 🌈
-  <p style="margin-top:8px">
-    Mỗi ngày học một điều hay – Mỗi ngày thêm trưởng thành!
-  </p>
+  🌈 CẦU VỒNG TRI THỨC | Học vui mỗi ngày - Tỏa sáng tương lai! 🦉
 </footer>
 
 <script>
-let currentGrade = 1;
+// ============================
+// ÂM THANH
+// ============================
 
-function chooseGrade(grade) {
-  currentGrade = grade;
-  document.getElementById("gradeTitle").innerText =
-    "📚 Góc học tập lớp " + grade;
+let soundOn = true;
+let audioContext = null;
 
-  document.getElementById("panel").style.display = "block";
-  document.getElementById("panelTitle").innerText =
-    "🌟 Chào mừng em đến với lớp " + grade;
+function playTone(frequency, duration = 0.15, type = 'sine') {
+  if (!soundOn) return;
 
-  document.getElementById("panelText").innerText =
-    "Hãy chọn một môn học để cùng Cú Thông Thái khám phá nhé!";
+  try {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
 
-  document.getElementById("quiz").innerHTML = "";
-  document.getElementById("result").innerText = "";
+    if (audioContext.state === 'suspended') audioContext.resume();
 
-  document.getElementById("panel").scrollIntoView({
-    behavior:"smooth"
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+  } catch (e) {
+    console.log('Thiết bị chưa hỗ trợ âm thanh.');
+  }
+}
+
+function clickSound() {
+  playTone(600, 0.08);
+}
+
+function correctSound() {
+  playTone(523, 0.15);
+  setTimeout(() => playTone(659, 0.15), 130);
+  setTimeout(() => playTone(784, 0.25), 260);
+}
+
+function wrongSound() {
+  playTone(300, 0.2, 'triangle');
+  setTimeout(() => playTone(240, 0.25, 'triangle'), 150);
+}
+
+function speak(text) {
+  if (!soundOn || !('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'vi-VN';
+  utterance.rate = 0.9;
+  utterance.pitch = 1.15;
+
+  const voices = window.speechSynthesis.getVoices();
+  const vietnameseVoice = voices.find(v =>
+    v.lang.toLowerCase().startsWith('vi')
+  );
+
+  if (vietnameseVoice) utterance.voice = vietnameseVoice;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  document.getElementById('soundBtn').innerText =
+    soundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+
+  if (!soundOn && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  if (soundOn) clickSound();
+}
+
+function startJourney() {
+  clickSound();
+  document.getElementById('welcome').classList.add('hide');
+
+  setTimeout(() => {
+    speak('Xin chào các bạn nhỏ! Chào mừng các em đến với Cầu Vồng Tri Thức. Cùng Cú Thông Thái học vui mỗi ngày nhé!');
+  }, 250);
+}
+
+function goToLearning() {
+  clickSound();
+  document.getElementById('learning').scrollIntoView({
+    behavior: 'smooth'
   });
 }
 
-const questions = {
-  "Toán học": {
-    question: "Phép tính 5 + 3 bằng bao nhiêu?",
-    answers: ["6", "7", "8", "9"],
-    correct: 2
+// ============================
+// CHỌN LỚP
+// ============================
+
+let currentClass = 1;
+
+function chooseClass(number, button) {
+  currentClass = number;
+
+  document.querySelectorAll('.class-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+  clickSound();
+  closeQuiz();
+}
+
+// ============================
+// NGÂN HÀNG CÂU HỎI DEMO
+// ============================
+
+const bank = {
+  math: {
+    1: [
+      {q:'2 + 3 = ?', a:['4','5','6','7'], c:1},
+      {q:'Số nào lớn hơn?', a:['3','8','5','2'], c:1},
+      {q:'Có 4 quả táo, thêm 2 quả. Có tất cả bao nhiêu quả?', a:['5','6','7','8'], c:1}
+    ],
+    2: [
+      {q:'15 + 8 = ?', a:['21','22','23','24'], c:2},
+      {q:'Số liền sau của 49 là?', a:['48','50','51','40'], c:1},
+      {q:'3 × 4 = ?', a:['7','10','12','14'], c:2}
+    ],
+    3: [
+      {q:'6 × 7 = ?', a:['36','42','48','49'], c:1},
+      {q:'72 : 8 = ?', a:['8','9','10','7'], c:1},
+      {q:'Một tuần có bao nhiêu ngày?', a:['5','6','7','8'], c:2}
+    ],
+    4: [
+      {q:'125 × 4 = ?', a:['400','450','500','550'], c:2},
+      {q:'1 km bằng bao nhiêu mét?', a:['10','100','1000','10000'], c:2},
+      {q:'Diện tích hình chữ nhật có chiều dài 6 cm, chiều rộng 4 cm là?', a:['10 cm²','20 cm²','24 cm²','28 cm²'], c:2}
+    ],
+    5: [
+      {q:'25% của 200 là?', a:['25','40','50','75'], c:2},
+      {q:'2,5 + 3,7 = ?', a:['5,2','6,2','6,5','7,2'], c:1},
+      {q:'Thể tích hình lập phương cạnh 3 cm là?', a:['9 cm³','18 cm³','27 cm³','36 cm³'], c:2}
+    ]
   },
-  "Tiếng Việt": {
-    question: "Từ nào sau đây chỉ hoạt động?",
-    answers: ["Xinh đẹp", "Chạy", "Bông hoa", "Màu đỏ"],
-    correct: 1
+
+  viet: {
+    1: [
+      {q:'Từ nào chỉ con vật?', a:['Bàn','Mèo','Đẹp','Chạy'], c:1},
+      {q:'Từ nào chỉ hoạt động?', a:['Nhảy','Hoa','Xanh','Bút'], c:0},
+      {q:'Chữ cái nào là nguyên âm?', a:['B','M','A','T'], c:2}
+    ],
+    2: [
+      {q:'Từ nào chỉ đặc điểm?', a:['Chạy','Xinh đẹp','Ăn','Ngủ'], c:1},
+      {q:'Câu nào là câu hỏi?', a:['Em đi học.','Bạn tên là gì?','Trời đẹp quá!','Hãy ngồi xuống.'], c:1},
+      {q:'Từ trái nghĩa với “cao” là?', a:['Dài','Thấp','Rộng','To'], c:1}
+    ],
+    3: [
+      {q:'Từ nào là từ chỉ tình cảm?', a:['Yêu thương','Cây bút','Chạy nhanh','Bầu trời'], c:0},
+      {q:'Câu nào là câu khiến?', a:['Bạn đang đọc sách.','Bạn hãy mở cửa nhé!','Ôi, hoa đẹp quá!','Hôm nay trời mưa.'], c:1},
+      {q:'Từ nào viết đúng chính tả?', a:['Xinh xắn','Sinh xắn','Xinh sắn','Sinh sắn'], c:0}
+    ],
+    4: [
+      {q:'Chủ ngữ trong câu “Mẹ em đang nấu cơm” là?', a:['Mẹ em','Đang nấu','Nấu cơm','Cơm'], c:0},
+      {q:'Từ nào là động từ?', a:['Xanh','Đẹp','Học tập','Dịu dàng'], c:2},
+      {q:'Dấu câu nào thường dùng cuối câu hỏi?', a:['Dấu chấm','Dấu hỏi','Dấu phẩy','Dấu chấm than'], c:1}
+    ],
+    5: [
+      {q:'Từ đồng nghĩa với “chăm chỉ” là?', a:['Lười biếng','Siêng năng','Chậm chạp','Nóng nảy'], c:1},
+      {q:'Câu “Mặt trời như quả cầu lửa” sử dụng biện pháp nào?', a:['Nhân hóa','So sánh','Điệp từ','Ẩn dụ'], c:1},
+      {q:'Từ nào là quan hệ từ?', a:['Và','Đẹp','Chạy','Nhanh'], c:0}
+    ]
   },
-  "Tiếng Anh": {
-    question: "Từ 'Cat' có nghĩa là gì?",
-    answers: ["Con chó", "Con mèo", "Con chim", "Con cá"],
-    correct: 1
-  },
-  "Tự nhiên và Xã hội": {
-    question: "Bộ phận nào giúp chúng ta nhìn thấy?",
-    answers: ["Tai", "Mũi", "Mắt", "Tay"],
-    correct: 2
-  },
-  "Khoa học": {
-    question: "Cây xanh cần gì để phát triển?",
-    answers: ["Nước và ánh sáng", "Đồ chơi", "Kẹo", "Giấy"],
-    correct: 0
-  },
-  "Lịch sử và Địa lí": {
-    question: "Thủ đô của Việt Nam là thành phố nào?",
-    answers: ["Đà Nẵng", "Hà Nội", "Huế", "Cần Thơ"],
-    correct: 1
+
+  english: {
+    1: [
+      {q:'What is this? 🍎', a:['Apple','Cat','Book','Dog'], c:0},
+      {q:'How many? ⭐⭐⭐', a:['One','Two','Three','Four'], c:2},
+      {q:'What color is the sky?', a:['Red','Blue','Black','Pink'], c:1}
+    ],
+    2: [
+      {q:'What is the English word for “con mèo”?', a:['Dog','Cat','Bird','Fish'], c:1},
+      {q:'Choose the correct greeting.', a:['Good morning','Good night','Goodbye','Sorry'], c:0},
+      {q:'How old are you? - I am ...', a:['fine','eight','blue','book'], c:1}
+    ],
+    3: [
+      {q:'What does “beautiful” mean?', a:['Xấu xí','Nhanh','Xinh đẹp','Cao'], c:2},
+      {q:'Choose the correct sentence.', a:['She are happy.','She is happy.','She am happy.','She be happy.'], c:1},
+      {q:'What is the opposite of “big”?', a:['Small','Tall','Long','Good'], c:0}
+    ],
+    4: [
+      {q:'Choose the correct plural of “child”.', a:['Childs','Children','Childes','Childrens'], c:1},
+      {q:'She ... to school every day.', a:['go','goes','going','gone'], c:1},
+      {q:'What does “library” mean?', a:['Bệnh viện','Thư viện','Nhà bếp','Sân trường'], c:1}
+    ],
+    5: [
+      {q:'What is the past form of “go”?', a:['Goed','Going','Went','Goes'], c:2},
+      {q:'If it rains, I ... at home.', a:['stay','stays','stayed','staying'], c:0},
+      {q:'Choose the correct sentence.', a:['I have lived here for two years.','I lives here for two years.','I living here two years.','I has lived here.'], c:0}
+    ]
   }
 };
 
-function openSubject(subject) {
-  const panel = document.getElementById("panel");
-  const data = questions[subject];
+// ============================
+// XỬ LÝ TRÒ CHƠI
+// ============================
 
-  panel.style.display = "block";
-  document.getElementById("panelTitle").innerText =
-    "🦉 " + subject + " – Lớp " + currentGrade;
+let currentSubject = '';
+let questions = [];
+let index = 0;
+let score = 0;
+let answered = false;
 
-  document.getElementById("panelText").innerText =
-    "Cùng Cú Thông Thái thử sức với câu hỏi nhỏ nhé!";
+const subjectNames = {
+  math: '🔢 Toán học',
+  viet: '📖 Tiếng Việt',
+  english: '🌍 Tiếng Anh'
+};
 
-  let html = '<div class="question">' +
-    data.question + '</div>';
+function openQuiz(subject) {
+  clickSound();
 
-  data.answers.forEach((answer,index) => {
-    html += `<button class="answer"
-      onclick="checkAnswer(${index},${data.correct})">
-      ${String.fromCharCode(65+index)}. ${answer}
-      </button>`;
+  currentSubject = subject;
+  questions = bank[subject][currentClass];
+  index = 0;
+  score = 0;
+
+  document.getElementById('quizTitle').innerText =
+    subjectNames[subject] + ' - Lớp ' + currentClass;
+
+  document.getElementById('quizBox').style.display = 'block';
+
+  renderQuestion();
+
+  document.getElementById('quizBox').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
   });
-
-  document.getElementById("quiz").innerHTML = html;
-  document.getElementById("result").innerText = "";
-
-  panel.scrollIntoView({behavior:"smooth"});
 }
 
-function checkAnswer(selected,correct) {
-  const result = document.getElementById("result");
+function renderQuestion() {
+  answered = false;
 
-  if(selected === correct) {
-    result.innerText =
-      "🎉 Chính xác! Em thật tuyệt vời! +1 ngôi sao ⭐";
+  const q = questions[index];
+
+  document.getElementById('score').innerText = score;
+  document.getElementById('question').innerText =
+    'Câu ' + (index + 1) + ': ' + q.q;
+
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  document.getElementById('progressBar').style.width =
+    (index / questions.length * 100) + '%';
+
+  const options = document.getElementById('options');
+  options.innerHTML = '';
+
+  q.a.forEach((answer, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerText = String.fromCharCode(65 + i) + '. ' + answer;
+
+    btn.onclick = () => checkAnswer(i, btn);
+
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer(i, button) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[index];
+  const buttons = document.querySelectorAll('.option');
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (i === q.c) {
+    button.classList.add('correct');
+
+    document.getElementById('feedback').innerText =
+      '🎉 Chính xác! Cú Thông Thái tặng em một ngôi sao!';
+
+    score++;
+    correctSound();
   } else {
-    result.innerText =
-      "💛 Chưa đúng rồi! Em thử suy nghĩ lại nhé!";
+    button.classList.add('wrong');
+    buttons[q.c].classList.add('correct');
+
+    document.getElementById('feedback').innerText =
+      '💜 Cố gắng lên nhé! Đáp án đúng đã được đánh dấu.';
+
+    wrongSound();
   }
+
+  document.getElementById('score').innerText = score;
+
+  document.getElementById('progressBar').style.width =
+    ((index + 1) / questions.length * 100) + '%';
+
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  clickSound();
+
+  index++;
+
+  if (index < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('question').innerText =
+    '🌟 Em đã hoàn thành thử thách!';
+
+  document.getElementById('options').innerHTML = '';
+
+  document.getElementById('feedback').innerText =
+    'Em trả lời đúng ' + score + '/' + questions.length +
+    ' câu. ' +
+    (score === questions.length
+      ? 'Tuyệt vời! Em thật xuất sắc!'
+      : 'Hãy luyện tập thêm để tiến bộ nhé!');
+
+  document.getElementById('nextBtn').style.display = 'none';
+
+  correctSound();
+  speak('Chúc mừng em đã hoàn thành thử thách. Cố gắng học tập mỗi ngày nhé!');
+}
+
+function closeQuiz() {
+  document.getElementById('quizBox').style.display = 'none';
 }
 </script>
 
