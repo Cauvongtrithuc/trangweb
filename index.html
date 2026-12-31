@@ -1,83 +1,404 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cầu Vồng Tri Thức</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:light;--nen:#e4f6ff;--the:#fff;--chu:#33285c;--hong:#ffc4dd;--vang:#ffe58a;--xanh:#c3f0b2;--tim:#dccfff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#1d1838;--the:#2b2450;--chu:#f6f1ff;--hong:#7a3560;--vang:#6e5a14;--xanh:#2f6140;--tim:#4b3a86}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--nen);color:var(--chu);font:500 18px/1.6 Nunito,Arial,sans-serif;text-align:center}
-h1,h2{font-family:'Baloo 2',Arial,sans-serif;line-height:1.25;margin:0 0 12px}
-h1{font-size:clamp(34px,8vw,58px)}
-header{padding:28px 16px 36px;background:var(--hong);border-radius:0 0 50% 50%/0 0 40px 40px}
-.cauvong{width:220px;height:110px;margin:0 auto 8px;border-radius:220px 220px 0 0;background:radial-gradient(circle at 50% 100%,transparent 44px,#b39bff 45px 57px,#6fcbff 58px 70px,#8ee07a 71px 83px,#ffd93d 84px 96px,#ff7b9c 97px 110px,transparent 111px)}
-.mat{font-size:44px;display:inline-block;animation:nhay 2s ease-in-out infinite}
-@keyframes nhay{50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.mat{animation:none}html{scroll-behavior:auto}}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 12px}
-nav a{background:var(--the);color:var(--chu);text-decoration:none;font-weight:800;padding:8px 18px;border:3px solid var(--chu);border-radius:30px;box-shadow:0 4px 0 var(--chu)}
-nav a:active{transform:translateY(4px);box-shadow:none}
-main{max-width:720px;margin:auto;padding:0 16px}
-section{background:var(--the);border:3px solid var(--chu);border-radius:28px;padding:22px;margin-bottom:24px;box-shadow:0 7px 0 var(--chu)}
-details{text-align:left;border-radius:18px;padding:12px 16px;margin-top:12px;background:var(--mau)}
-summary{cursor:pointer;font-weight:800}
-details p{margin:8px 0 0}
-#khoahoc{--mau:var(--xanh)}
-#thiennhien{--mau:var(--vang)}
-#dovui{--mau:var(--tim)}
-footer{padding:12px 16px 28px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background: #f5f8ff;
+  color: #35446a;
+}
+
+header {
+  background: linear-gradient(120deg,#79c9ff,#c9a8ff,#ffb8d0);
+  padding: 25px 7%;
+  border-radius: 0 0 35px 35px;
+  text-align: center;
+  color: white;
+}
+
+.logo {
+  font-size: 55px;
+}
+
+header h1 {
+  font-size: 32px;
+  margin: 10px;
+}
+
+header p {
+  font-size: 17px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.welcome {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 18px #dce5f5;
+}
+
+.owl {
+  font-size: 85px;
+}
+
+.welcome h2 {
+  color: #8065cf;
+  margin-bottom: 10px;
+}
+
+h2.section {
+  margin: 35px 0 20px;
+  color: #6b64bd;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 15px;
+}
+
+.grade {
+  border: none;
+  border-radius: 20px;
+  padding: 20px 8px;
+  cursor: pointer;
+  transition: .2s;
+  color: #405078;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.grade:hover {
+  transform: translateY(-6px);
+}
+
+.grade span {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.g1 {background:#fff0ca;}
+.g2 {background:#dff3ff;}
+.g3 {background:#e2f7dc;}
+.g4 {background:#ffe2f0;}
+.g5 {background:#eae2ff;}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.subject {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 4px 15px #e1e7f5;
+  cursor: pointer;
+}
+
+.subject:hover {
+  transform: translateY(-4px);
+}
+
+.subject .icon {
+  font-size: 42px;
+}
+
+.subject h3 {
+  margin: 10px;
+  color: #7167c6;
+}
+
+.subject p {
+  font-size: 14px;
+  color: #78839c;
+}
+
+.panel {
+  background: white;
+  margin-top: 30px;
+  border-radius: 22px;
+  padding: 25px;
+  display: none;
+}
+
+.panel h2 {
+  color: #8065cf;
+  margin-bottom: 15px;
+}
+
+.question {
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 2px solid #e4ddff;
+  background: #f8f5ff;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: left;
+}
+
+.answer:hover {
+  background: #eee8ff;
+}
+
+#result {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #398c6a;
+}
+
+footer {
+  background: #c7b5f4;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+  border-radius: 30px 30px 0 0;
+}
+
+@media(max-width:650px) {
+  .grades {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .subjects {
+    grid-template-columns: 1fr 1fr;
+  }
+  .welcome {
+    flex-direction: column;
+    text-align: center;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="cauvong"></div>
-  <h1>Cầu Vồng Tri Thức</h1>
-  <span class="mat">🦉</span>
-  <p>Mỗi ngày học một điều hay. Bấm vào câu hỏi để xem câu trả lời nhé!</p>
+  <div class="logo">🦉🌈</div>
+  <h1>CẦU VỒNG TRI THỨC</h1>
+  <p>Học vui mỗi ngày – Khám phá thế giới cùng Cú Thông Thái!</p>
 </header>
 
-<nav>
-  <a href="#khoahoc">🚀 Khoa học</a>
-  <a href="#thiennhien">🐝 Thiên nhiên</a>
-  <a href="#dovui">🧩 Đố vui</a>
-</nav>
+<div class="container">
 
-<main>
-  <section id="khoahoc">
-    <h2>🚀 Khoa học</h2>
-    <details><summary>Vì sao có cầu vồng?</summary>
-      <p>Ánh nắng đi qua giọt nước bị bẻ cong, phản xạ và tách thành nhiều màu.</p></details>
-    <details><summary>Vì sao bầu trời màu xanh?</summary>
-      <p>Không khí làm ánh sáng xanh tán xạ ra khắp nơi mạnh hơn ánh sáng đỏ.</p></details>
-    <details><summary>Ánh sáng Mặt Trời mất bao lâu để đến Trái Đất?</summary>
-      <p>Khoảng 8 phút 20 giây.</p></details>
-  </section>
+  <div class="welcome">
+    <div class="owl">🦉</div>
+    <div>
+      <h2>Xin chào, nhà thám hiểm nhí!</h2>
+      <p>
+        Tớ là Cú Thông Thái. Hãy cùng tớ bước vào
+        hành trình khám phá tri thức nhé!
+      </p>
+      <p style="margin-top:10px">
+        ⭐ Học tập vui vẻ – 🌟 Tự tin khám phá!
+      </p>
+    </div>
+  </div>
 
-  <section id="thiennhien">
-    <h2>🐝 Thiên nhiên</h2>
-    <details><summary>Bạch tuộc có mấy trái tim?</summary>
-      <p>Ba trái tim, và máu của nó màu xanh.</p></details>
-    <details><summary>Ong báo cho nhau chỗ có hoa bằng cách nào?</summary>
-      <p>Ong mật “nhảy múa” để chỉ hướng và khoảng cách.</p></details>
-    <details><summary>Cây làm gì với ánh nắng?</summary>
-      <p>Cây quang hợp: dùng ánh sáng, nước và khí carbonic để tạo chất dinh dưỡng và nhả ra oxy.</p></details>
-  </section>
+  <h2 class="section">🌈 Em đang học lớp mấy?</h2>
 
-  <section id="dovui">
-    <h2>🧩 Đố vui</h2>
-    <details><summary>Hành tinh nào lớn nhất Hệ Mặt Trời?</summary>
-      <p>Sao Mộc 🪐</p></details>
-    <details><summary>Một tam giác có tổng ba góc là bao nhiêu độ?</summary>
-      <p>180 độ (trong hình học phẳng).</p></details>
-    <details><summary>Đỉnh núi nào cao nhất Việt Nam?</summary>
-      <p>Fansipan ⛰️</p></details>
-  </section>
-</main>
+  <div class="grades">
+    <button class="grade g1" onclick="chooseGrade(1)">
+      <span>🌻</span>LỚP 1
+    </button>
+    <button class="grade g2" onclick="chooseGrade(2)">
+      <span>🐳</span>LỚP 2
+    </button>
+    <button class="grade g3" onclick="chooseGrade(3)">
+      <span>🌳</span>LỚP 3
+    </button>
+    <button class="grade g4" onclick="chooseGrade(4)">
+      <span>🦋</span>LỚP 4
+    </button>
+    <button class="grade g5" onclick="chooseGrade(5)">
+      <span>🚀</span>LỚP 5
+    </button>
+  </div>
 
-<footer>Làm với 💖 bởi Cầu Vồng Tri Thức</footer>
+  <h2 class="section" id="gradeTitle">
+    📚 Góc học tập của em
+  </h2>
+
+  <div class="subjects">
+    <div class="subject" onclick="openSubject('Toán học')">
+      <div class="icon">🔢</div>
+      <h3>Toán học</h3>
+      <p>Khám phá những con số kỳ diệu</p>
+    </div>
+
+    <div class="subject" onclick="openSubject('Tiếng Việt')">
+      <div class="icon">📖</div>
+      <h3>Tiếng Việt</h3>
+      <p>Đọc hay – Viết đẹp – Dùng từ giỏi</p>
+    </div>
+
+    <div class="subject" onclick="openSubject('Tiếng Anh')">
+      <div class="icon">🔤</div>
+      <h3>Tiếng Anh</h3>
+      <p>Học từ mới mỗi ngày</p>
+    </div>
+
+    <div class="subject" onclick="openSubject('Tự nhiên và Xã hội')">
+      <div class="icon">🌱</div>
+      <h3>Tự nhiên và Xã hội</h3>
+      <p>Khám phá cuộc sống quanh em</p>
+    </div>
+
+    <div class="subject" onclick="openSubject('Khoa học')">
+      <div class="icon">🔬</div>
+      <h3>Khoa học</h3>
+      <p>Thí nghiệm và khám phá</p>
+    </div>
+
+    <div class="subject" onclick="openSubject('Lịch sử và Địa lí')">
+      <div class="icon">🌍</div>
+      <h3>Lịch sử và Địa lí</h3>
+      <p>Du hành qua mọi miền đất nước</p>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <h2 id="panelTitle">Bài học</h2>
+    <p id="panelText"></p>
+    <div id="quiz"></div>
+    <div id="result"></div>
+  </div>
+
+</div>
+
+<footer>
+  🦉 CẦU VỒNG TRI THỨC 🌈
+  <p style="margin-top:8px">
+    Mỗi ngày học một điều hay – Mỗi ngày thêm trưởng thành!
+  </p>
+</footer>
+
+<script>
+let currentGrade = 1;
+
+function chooseGrade(grade) {
+  currentGrade = grade;
+  document.getElementById("gradeTitle").innerText =
+    "📚 Góc học tập lớp " + grade;
+
+  document.getElementById("panel").style.display = "block";
+  document.getElementById("panelTitle").innerText =
+    "🌟 Chào mừng em đến với lớp " + grade;
+
+  document.getElementById("panelText").innerText =
+    "Hãy chọn một môn học để cùng Cú Thông Thái khám phá nhé!";
+
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerText = "";
+
+  document.getElementById("panel").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+const questions = {
+  "Toán học": {
+    question: "Phép tính 5 + 3 bằng bao nhiêu?",
+    answers: ["6", "7", "8", "9"],
+    correct: 2
+  },
+  "Tiếng Việt": {
+    question: "Từ nào sau đây chỉ hoạt động?",
+    answers: ["Xinh đẹp", "Chạy", "Bông hoa", "Màu đỏ"],
+    correct: 1
+  },
+  "Tiếng Anh": {
+    question: "Từ 'Cat' có nghĩa là gì?",
+    answers: ["Con chó", "Con mèo", "Con chim", "Con cá"],
+    correct: 1
+  },
+  "Tự nhiên và Xã hội": {
+    question: "Bộ phận nào giúp chúng ta nhìn thấy?",
+    answers: ["Tai", "Mũi", "Mắt", "Tay"],
+    correct: 2
+  },
+  "Khoa học": {
+    question: "Cây xanh cần gì để phát triển?",
+    answers: ["Nước và ánh sáng", "Đồ chơi", "Kẹo", "Giấy"],
+    correct: 0
+  },
+  "Lịch sử và Địa lí": {
+    question: "Thủ đô của Việt Nam là thành phố nào?",
+    answers: ["Đà Nẵng", "Hà Nội", "Huế", "Cần Thơ"],
+    correct: 1
+  }
+};
+
+function openSubject(subject) {
+  const panel = document.getElementById("panel");
+  const data = questions[subject];
+
+  panel.style.display = "block";
+  document.getElementById("panelTitle").innerText =
+    "🦉 " + subject + " – Lớp " + currentGrade;
+
+  document.getElementById("panelText").innerText =
+    "Cùng Cú Thông Thái thử sức với câu hỏi nhỏ nhé!";
+
+  let html = '<div class="question">' +
+    data.question + '</div>';
+
+  data.answers.forEach((answer,index) => {
+    html += `<button class="answer"
+      onclick="checkAnswer(${index},${data.correct})">
+      ${String.fromCharCode(65+index)}. ${answer}
+      </button>`;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+  document.getElementById("result").innerText = "";
+
+  panel.scrollIntoView({behavior:"smooth"});
+}
+
+function checkAnswer(selected,correct) {
+  const result = document.getElementById("result");
+
+  if(selected === correct) {
+    result.innerText =
+      "🎉 Chính xác! Em thật tuyệt vời! +1 ngôi sao ⭐";
+  } else {
+    result.innerText =
+      "💛 Chưa đúng rồi! Em thử suy nghĩ lại nhé!";
+  }
+}
+</script>
+
 </body>
 </html>
