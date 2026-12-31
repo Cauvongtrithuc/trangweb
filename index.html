@@ -1,28 +1,83 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trang web của tôi</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; text-align: center; }
-    header { background: #3b5bdb; color: white; padding: 40px 20px; }
-    main { max-width: 600px; margin: 30px auto; padding: 0 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cầu Vồng Tri Thức</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nen:#e4f6ff;--the:#fff;--chu:#33285c;--hong:#ffc4dd;--vang:#ffe58a;--xanh:#c3f0b2;--tim:#dccfff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#1d1838;--the:#2b2450;--chu:#f6f1ff;--hong:#7a3560;--vang:#6e5a14;--xanh:#2f6140;--tim:#4b3a86}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font:500 18px/1.6 Nunito,Arial,sans-serif;text-align:center}
+h1,h2{font-family:'Baloo 2',Arial,sans-serif;line-height:1.25;margin:0 0 12px}
+h1{font-size:clamp(34px,8vw,58px)}
+header{padding:28px 16px 36px;background:var(--hong);border-radius:0 0 50% 50%/0 0 40px 40px}
+.cauvong{width:220px;height:110px;margin:0 auto 8px;border-radius:220px 220px 0 0;background:radial-gradient(circle at 50% 100%,transparent 44px,#b39bff 45px 57px,#6fcbff 58px 70px,#8ee07a 71px 83px,#ffd93d 84px 96px,#ff7b9c 97px 110px,transparent 111px)}
+.mat{font-size:44px;display:inline-block;animation:nhay 2s ease-in-out infinite}
+@keyframes nhay{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.mat{animation:none}html{scroll-behavior:auto}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 12px}
+nav a{background:var(--the);color:var(--chu);text-decoration:none;font-weight:800;padding:8px 18px;border:3px solid var(--chu);border-radius:30px;box-shadow:0 4px 0 var(--chu)}
+nav a:active{transform:translateY(4px);box-shadow:none}
+main{max-width:720px;margin:auto;padding:0 16px}
+section{background:var(--the);border:3px solid var(--chu);border-radius:28px;padding:22px;margin-bottom:24px;box-shadow:0 7px 0 var(--chu)}
+details{text-align:left;border-radius:18px;padding:12px 16px;margin-top:12px;background:var(--mau)}
+summary{cursor:pointer;font-weight:800}
+details p{margin:8px 0 0}
+#khoahoc{--mau:var(--xanh)}
+#thiennhien{--mau:var(--vang)}
+#dovui{--mau:var(--tim)}
+footer{padding:12px 16px 28px}
+</style>
 </head>
 <body>
-  <header><h1>Chào mừng bạn!</h1></header>
-  <main>
-  <h2>Giới thiệu</h2>
-  <p>Viết vài dòng về bạn hoặc trang web ở đây.</p>
+<header>
+  <div class="cauvong"></div>
+  <h1>Cầu Vồng Tri Thức</h1>
+  <span class="mat">🦉</span>
+  <p>Mỗi ngày học một điều hay. Bấm vào câu hỏi để xem câu trả lời nhé!</p>
+</header>
 
-  <h2>Tin mới</h2>
-  <ul>
-    <li>31/12/2026: Trang web chính thức hoạt động.</li>
-  </ul>
+<nav>
+  <a href="#khoahoc">🚀 Khoa học</a>
+  <a href="#thiennhien">🐝 Thiên nhiên</a>
+  <a href="#dovui">🧩 Đố vui</a>
+</nav>
 
-  <h2>Liên hệ</h2>
-  <p>Email: email@cuaban.com</p>
-  </main>
+<main>
+  <section id="khoahoc">
+    <h2>🚀 Khoa học</h2>
+    <details><summary>Vì sao có cầu vồng?</summary>
+      <p>Ánh nắng đi qua giọt nước bị bẻ cong, phản xạ và tách thành nhiều màu.</p></details>
+    <details><summary>Vì sao bầu trời màu xanh?</summary>
+      <p>Không khí làm ánh sáng xanh tán xạ ra khắp nơi mạnh hơn ánh sáng đỏ.</p></details>
+    <details><summary>Ánh sáng Mặt Trời mất bao lâu để đến Trái Đất?</summary>
+      <p>Khoảng 8 phút 20 giây.</p></details>
+  </section>
+
+  <section id="thiennhien">
+    <h2>🐝 Thiên nhiên</h2>
+    <details><summary>Bạch tuộc có mấy trái tim?</summary>
+      <p>Ba trái tim, và máu của nó màu xanh.</p></details>
+    <details><summary>Ong báo cho nhau chỗ có hoa bằng cách nào?</summary>
+      <p>Ong mật “nhảy múa” để chỉ hướng và khoảng cách.</p></details>
+    <details><summary>Cây làm gì với ánh nắng?</summary>
+      <p>Cây quang hợp: dùng ánh sáng, nước và khí carbonic để tạo chất dinh dưỡng và nhả ra oxy.</p></details>
+  </section>
+
+  <section id="dovui">
+    <h2>🧩 Đố vui</h2>
+    <details><summary>Hành tinh nào lớn nhất Hệ Mặt Trời?</summary>
+      <p>Sao Mộc 🪐</p></details>
+    <details><summary>Một tam giác có tổng ba góc là bao nhiêu độ?</summary>
+      <p>180 độ (trong hình học phẳng).</p></details>
+    <details><summary>Đỉnh núi nào cao nhất Việt Nam?</summary>
+      <p>Fansipan ⛰️</p></details>
+  </section>
+</main>
+
+<footer>Làm với 💖 bởi Cầu Vồng Tri Thức</footer>
 </body>
 </html>
