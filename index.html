@@ -50,6 +50,7 @@
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --aspect-video: 16 / 9;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -233,6 +234,9 @@
   .sticky {
     position: sticky;
   }
+  .inset-0 {
+    inset: 0px;
+  }
   .inset-x-0 {
     inset-inline: 0px;
   }
@@ -329,6 +333,9 @@
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
+  .ml-1 {
+    margin-left: var(--spacing);
+  }
   .ml-auto {
     margin-left: auto;
   }
@@ -352,6 +359,9 @@
   }
   .aspect-square {
     aspect-ratio: 1 / 1;
+  }
+  .aspect-video {
+    aspect-ratio: var(--aspect-video);
   }
   .size-4 {
     width: calc(var(--spacing) * 4);
@@ -389,6 +399,10 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
+  .size-18 {
+    width: calc(var(--spacing) * 18);
+    height: calc(var(--spacing) * 18);
+  }
   .size-20 {
     width: calc(var(--spacing) * 20);
     height: calc(var(--spacing) * 20);
@@ -400,6 +414,10 @@
   .size-44 {
     width: calc(var(--spacing) * 44);
     height: calc(var(--spacing) * 44);
+  }
+  .size-full {
+    width: 100%;
+    height: 100%;
   }
   .h-2 {
     height: calc(var(--spacing) * 2);
@@ -677,6 +695,10 @@
     border-bottom-right-radius: 40px;
     border-bottom-left-radius: 40px;
   }
+  .border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
   .border-2 {
     border-style: var(--tw-border-style);
     border-width: 2px;
@@ -749,6 +771,9 @@
   }
   .border-sun-edge {
     border-color: var(--color-sun-edge);
+  }
+  .border-white {
+    border-color: var(--color-white);
   }
   .bg-\[\#b48a66\] {
     background-color: #b48a66;
@@ -831,8 +856,14 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .fill-ink {
+    fill: var(--color-ink);
+  }
   .fill-sun-deep {
     fill: var(--color-sun-deep);
+  }
+  .object-cover {
+    object-fit: cover;
   }
   .p-1 {
     padding: var(--spacing);
@@ -1152,6 +1183,12 @@
     outline-style: none;
   }
   @media (hover: hover) {
+    .group-hover\:scale-110:is(:where(.group):hover *) {
+      --tw-scale-x: 110%;
+      --tw-scale-y: 110%;
+      --tw-scale-z: 110%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
     .group-hover\:bg-sky:is(:where(.group):hover *) {
       background-color: var(--color-sky);
     }
@@ -1384,6 +1421,9 @@
     .xl\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    .xl\:px-2\.5 {
+      padding-inline: calc(var(--spacing) * 2.5);
+    }
   }
 }
 @layer base {
@@ -1597,6 +1637,21 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
@@ -1647,6 +1702,9 @@
       --tw-drop-shadow-size: initial;
       --tw-duration: initial;
       --tw-ease: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
@@ -14412,7 +14470,7 @@
   });
 
   // ../cau-vong-tri-thuc/src/main.tsx
-  var import_react13 = __toESM(require_react(), 1);
+  var import_react14 = __toESM(require_react(), 1);
   var import_client = __toESM(require_client(), 1);
 
   // shim/router.tsx
@@ -14607,6 +14665,9 @@
   function LuPlus(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M5 12h14" }, "child": [] }, { "tag": "path", "attr": { "d": "M12 5v14" }, "child": [] }] })(props);
   }
+  function LuPlay(props) {
+    return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "polygon", "attr": { "points": "6 3 20 12 6 21 6 3" }, "child": [] }] })(props);
+  }
   function LuMinus(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M5 12h14" }, "child": [] }] })(props);
   }
@@ -14618,6 +14679,9 @@
   }
   function LuHouse(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" }, "child": [] }, { "tag": "path", "attr": { "d": "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }, "child": [] }] })(props);
+  }
+  function LuExternalLink(props) {
+    return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M15 3h6v6" }, "child": [] }, { "tag": "path", "attr": { "d": "M10 14 21 3" }, "child": [] }, { "tag": "path", "attr": { "d": "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }, "child": [] }] })(props);
   }
   function LuCircleCheck(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "circle", "attr": { "cx": "12", "cy": "12", "r": "10" }, "child": [] }, { "tag": "path", "attr": { "d": "m9 12 2 2 4-4" }, "child": [] }] })(props);
@@ -15180,7 +15244,7 @@
 
   // ../cau-vong-tri-thuc/src/components/Layout.tsx
   var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
-  var NAV = [["/", "Trang chủ"], ["/lop-hoc", "Lớp học"], ["/thu-vien", "Thư viện truyện"], ["/tro-choi", "Góc trò chơi"], ["/gioi-thieu", "Giới thiệu"]];
+  var NAV = [["/", "Trang chủ"], ["/lop-hoc", "Lớp học"], ["/thu-vien", "Thư viện truyện"], ["/tro-choi", "Góc trò chơi"], ["/goc-youtube", "Góc YouTube"], ["/gioi-thieu", "Giới thiệu"]];
   function StarCount() {
     const { stars } = useProgress();
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { to: "/huy-hieu", "aria-label": `Góc huy hiệu, em có ${stars} sao`, className: "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sun px-3.5 font-display text-lg font-extrabold text-sun-text hover:bg-sun-deep", children: [
@@ -15192,7 +15256,7 @@
     const [open, setOpen] = (0, import_react5.useState)(false);
     const { pathname } = useLocation();
     (0, import_react5.useEffect)(() => setOpen(false), [pathname]);
-    const item = ({ isActive }) => `flex min-h-11 items-center rounded-full px-3.5 font-display text-[17px] font-extrabold whitespace-nowrap ${isActive ? "bg-sky text-sky-text" : "hover:bg-[#f3ecdc]"}`;
+    const item = ({ isActive }) => `flex min-h-11 items-center rounded-full px-3.5 xl:px-2.5 font-display text-[17px] font-extrabold whitespace-nowrap ${isActive ? "bg-sky text-sky-text" : "hover:bg-[#f3ecdc]"}`;
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "sticky top-0 z-30 border-b-2 border-[#f0e6d2] bg-cream", children: [
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Wrap, { className: "flex min-h-[72px] items-center gap-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { to: "/", className: "flex items-center gap-2 font-display text-lg font-black leading-tight text-sky-text min-[400px]:text-xl", children: [
@@ -17457,27 +17521,115 @@
     ] });
   }
 
-  // ../cau-vong-tri-thuc/src/App.tsx
+  // ../cau-vong-tri-thuc/src/pages/Videos.tsx
+  var import_react13 = __toESM(require_react(), 1);
+
+  // ../cau-vong-tri-thuc/src/lib/videos.ts
+  var HOSTS = ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com", "youtu.be"];
+  function youtubeUrl(raw) {
+    try {
+      const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      return HOSTS.includes(u.hostname.replace(/^www\./, "")) ? u : null;
+    } catch {
+      return null;
+    }
+  }
+  function videoId(raw) {
+    const u = youtubeUrl(raw);
+    if (!u) return null;
+    const parts = u.pathname.split("/").filter(Boolean);
+    const id = u.hostname.endsWith("youtu.be") ? parts[0] : ["shorts", "embed", "live"].includes(parts[0]) ? parts[1] : u.searchParams.get("v");
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  }
+  function parseVideos(text) {
+    const out = { videos: [], channel: "" };
+    for (const line of text.replace(/^\uFEFF/, "").split(/\r?\n/)) {
+      if (!line.trim() || line.trim().startsWith("#")) continue;
+      const [link, title = "", tag = ""] = line.split("|").map((s) => s.trim());
+      if (/^k[eê]nh$/i.test(link.normalize("NFC"))) {
+        out.channel = youtubeUrl(title)?.href.replace(/^http:/, "https:") ?? "";
+        continue;
+      }
+      const id = videoId(link);
+      if (id && !out.videos.some((v) => v.id === id)) out.videos.push({ id, title: title || "Video bài học", tag });
+    }
+    return out;
+  }
+
+  // ../cau-vong-tri-thuc/src/pages/Videos.tsx
   var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+  function VideoCard({ v }) {
+    const [on, setOn] = (0, import_react13.useState)(false);
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: "overflow-hidden rounded-3xl bg-white shadow-[0_6px_0_#efe4cd]", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "relative aspect-video bg-sky", children: on ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("iframe", { className: "absolute inset-0 size-full border-0", src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`, title: v.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullScreen: true, referrerPolicy: "strict-origin-when-cross-origin" }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", onClick: () => setOn(true), "aria-label": `Xem video ${v.title}`, className: "group absolute inset-0 grid size-full place-items-center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("img", { src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: "", loading: "lazy", className: "absolute inset-0 size-full object-cover", onError: (e) => {
+          e.currentTarget.style.display = "none";
+        } }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "relative grid size-18 place-items-center rounded-full border-4 border-white bg-sun-deep group-hover:scale-110 transition-transform", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LuPlay, { className: "ml-1 size-8 fill-ink", "aria-hidden": "true" }) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "p-5", children: [
+        v.tag && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Chip, { className: "bg-sun text-sun-text", children: v.tag }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "mt-2 text-xl", children: v.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: `https://www.youtube.com/watch?v=${v.id}`, target: "_blank", rel: "noreferrer", className: "mt-2 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-sky-text underline underline-offset-4", children: [
+          "Mở trên YouTube",
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LuExternalLink, { className: "size-4", "aria-hidden": "true" })
+        ] })
+      ] })
+    ] });
+  }
+  function Videos() {
+    const [list, setList] = (0, import_react13.useState)(null);
+    (0, import_react13.useEffect)(() => {
+      let live = true;
+      fetch("videos.txt", { cache: "no-cache" }).then((r) => r.ok ? r.text() : "").catch(() => "").then((t) => {
+        if (live) setList(parseVideos(t));
+      });
+      return () => {
+        live = false;
+      };
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "bg-pink", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Wrap, { className: "grid items-center gap-6 py-8 md:grid-cols-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { className: "text-4xl sm:text-5xl", children: "Góc YouTube" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "mt-3 max-w-md text-lg", children: "Xem video bài học cùng Thỏ Mây. Em nhớ xem cùng bố mẹ hoặc thầy cô nhé!" }),
+          list?.channel && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: list.channel, target: "_blank", rel: "noreferrer", className: "mt-5 inline-flex min-h-12 items-center gap-2 rounded-full border-b-4 border-sun-edge bg-sun-deep px-6 font-display text-lg font-extrabold hover:bg-[#ffda78]", children: [
+            "Ghé kênh YouTube",
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LuExternalLink, { className: "size-5", "aria-hidden": "true" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "overflow-hidden rounded-[28px]", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Scene, { id: "grade-2" }) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Wrap, { className: "pt-10", children: !list ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Đang mở góc video…" }) : list.videos.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "grid gap-6 sm:grid-cols-2 lg:grid-cols-3", children: list.videos.map((v) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(VideoCard, { v }, v.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "mx-auto max-w-md text-center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "text-2xl", children: "Video đang được chuẩn bị" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "mt-2 mb-5", children: "Trong lúc chờ, em đọc một câu chuyện nhé!" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ButtonLink, { to: "/thu-vien", children: "Vào thư viện truyện" })
+      ] }) })
+    ] });
+  }
+
+  // ../cau-vong-tri-thuc/src/App.tsx
+  var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
   function App() {
-    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ProgressProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HashRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Layout, { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Routes, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Home, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/lop-hoc", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Grades, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/lop/:grade", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(GradePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/thu-vien", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Library, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/thu-vien/:subject", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Library, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/bai-hoc/:id", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LessonPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/tro-choi", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Games, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/tro-choi/:id", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(GamePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/huy-hieu", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Badges, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "/gioi-thieu", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(About, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(NotFound, {}) })
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ProgressProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(HashRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Layout, { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Home, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/lop-hoc", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Grades, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/lop/:grade", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(GradePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/thu-vien", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Library, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/thu-vien/:subject", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Library, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/bai-hoc/:id", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LessonPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/tro-choi", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Games, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/tro-choi/:id", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(GamePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/goc-youtube", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Videos, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/huy-hieu", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Badges, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "/gioi-thieu", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(About, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(NotFound, {}) })
     ] }) }) }) });
   }
 
   // ../cau-vong-tri-thuc/src/main.tsx
-  var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_react13.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(App, {}) }));
+  var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_react14.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(App, {}) }));
 })();
 </script>
 </body>

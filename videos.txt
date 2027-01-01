@@ -1,0 +1,19 @@
+# GÓC YOUTUBE: mỗi video viết trên một dòng, theo mẫu:
+#   link YouTube | Tên video | Lớp hoặc môn
+# Dòng bắt đầu bằng dấu # sẽ không hiện trên web.
+
+kenh | https://www.youtube.com/@Cauvongtrithuc-r6b
+
+https://www.youtube.com/watch?v=CIkyWflU3_A | Bé Tập Viết Số Từ 0 Đến 9 | Toán
+https://www.youtube.com/watch?v=h26fx6_Y80I | Bài 1: Các con số 0, 1, 2, 3, 4, 5 | Toán lớp 1
+https://www.youtube.com/watch?v=2mdcdTJtGvQ | Khám Phá Công Viên: Bé Học Tiếng Anh Qua Hình Ảnh | Tiếng Anh
+https://www.youtube.com/watch?v=3kZ75Q1q2SA | Kite Over Playground | Tiếng Anh
+
+# Các video tập giảng của nhóm, đang ẩn. Muốn hiện video nào thì xoá dấu # ở đầu dòng đó:
+# https://www.youtube.com/watch?v=6-fTSyUtvho | Bài 21: Thời tiết - Thực hành quan sát bầu trời và cảnh vật xung quanh | TNXH lớp 1
+# https://www.youtube.com/watch?v=0zCBq3b5adU | Bài 21: Thời tiết - Thực hành quan sát bầu trời và cảnh vật xung quanh (bản 2) | TNXH lớp 1
+# https://www.youtube.com/watch?v=_arNQ70UL5w | Bài 10: Di tích lịch sử - văn hóa và cảnh quan thiên nhiên | Tập giảng
+# https://www.youtube.com/watch?v=JjYicEtSC9k | Bài 13: Sự truyền nhiệt và vật dẫn nhiệt | Tập giảng
+# https://www.youtube.com/watch?v=f2xqhnC2kTY | Bài 13: Sự truyền nhiệt và vật dẫn nhiệt (bản 2) | Tập giảng
+# https://www.youtube.com/watch?v=tgGOmYMuQTc | Bài 15: Lá, thân, rễ của thực vật | Tập giảng
+# https://www.youtube.com/watch?v=6eixcaomF8Y | Bài 15: Lá, thân, rễ của thực vật (bản 2) | Tập giảng
