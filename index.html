@@ -1037,6 +1037,10 @@
     --tw-leading: 1.08;
     line-height: 1.08;
   }
+  .leading-\[1\.15\] {
+    --tw-leading: 1.15;
+    line-height: 1.15;
+  }
   .leading-loose {
     --tw-leading: var(--leading-loose);
     line-height: var(--leading-loose);
@@ -1301,6 +1305,9 @@
     .sm\:grid-cols-\[1fr_auto\] {
       grid-template-columns: 1fr auto;
     }
+    .sm\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
     .sm\:gap-x-12 {
       column-gap: calc(var(--spacing) * 12);
     }
@@ -1417,6 +1424,9 @@
     }
     .xl\:hidden {
       display: none;
+    }
+    .xl\:max-w-\[1320px\] {
+      max-width: 1320px;
     }
     .xl\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -14650,6 +14660,9 @@
   function LuX(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M18 6 6 18" }, "child": [] }, { "tag": "path", "attr": { "d": "m6 6 12 12" }, "child": [] }] })(props);
   }
+  function LuVolumeX(props) {
+    return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" }, "child": [] }, { "tag": "line", "attr": { "x1": "22", "x2": "16", "y1": "9", "y2": "15" }, "child": [] }, { "tag": "line", "attr": { "x1": "16", "x2": "22", "y1": "9", "y2": "15" }, "child": [] }] })(props);
+  }
   function LuVolume2(props) {
     return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" }, "child": [] }, { "tag": "path", "attr": { "d": "M16 9a5 5 0 0 1 0 6" }, "child": [] }, { "tag": "path", "attr": { "d": "M19.364 18.364a9 9 0 0 0 0-12.728" }, "child": [] }] })(props);
   }
@@ -15178,6 +15191,85 @@
     return c;
   }
 
+  // ../cau-vong-tri-thuc/src/lib/sound.ts
+  var C5 = 523.25;
+  var D5 = 587.33;
+  var E5 = 659.25;
+  var G5 = 783.99;
+  var A5 = 880;
+  var C6 = 1046.5;
+  var E6 = 1318.5;
+  var G6 = 1568;
+  var SOUNDS = {
+    /** Bấm nút, chọn đáp án */
+    tap: { tone: "sine", notes: [[620, 0, 0.07, 0.3]] },
+    /** Trả lời đúng: ba nốt đi lên như tiếng chuông */
+    correct: { tone: "triangle", notes: [[C5, 0.05, 0.25, 0.45], [E5, 0.15, 0.25, 0.45], [G5, 0.25, 0.3, 0.45], [C6, 0.35, 0.6, 0.45]] },
+    /** Chưa đúng: hai nốt trầm, êm, không gây giật mình hay chê bai */
+    tryAgain: { tone: "sine", notes: [[392, 0.05, 0.22, 0.35], [329.63, 0.22, 0.4, 0.35]] },
+    /** Hiện gợi ý hoặc lời giải */
+    hint: { tone: "sine", notes: [[A5, 0.03, 0.18, 0.28], [E6, 0.13, 0.35, 0.28]] },
+    /** Hoàn thành trò chơi, lát kín vườn, chia đều */
+    done: { tone: "triangle", notes: [[G5, 0.05, 0.18, 0.4], [C6, 0.17, 0.18, 0.4], [E6, 0.29, 0.55, 0.4]] },
+    /** Nhận huy hiệu: khúc nhạc chúc mừng ngắn */
+    badge: { tone: "triangle", notes: [[C5, 0.05, 0.18, 0.4], [C5, 0.2, 0.14, 0.35], [D5, 0.32, 0.18, 0.4], [E5, 0.46, 0.2, 0.4], [G5, 0.62, 0.2, 0.42], [E5, 0.78, 0.18, 0.35], [G5, 0.92, 0.2, 0.42], [C6, 1.08, 1, 0.42], [E6, 1.08, 1, 0.22], [G6, 1.24, 0.9, 0.16]] }
+  };
+  var KEY2 = "cau-vong-tri-thuc:am-thanh";
+  var muted = false;
+  try {
+    muted = localStorage.getItem(KEY2) === "tat";
+  } catch {
+  }
+  var ctx = null;
+  function schedule(c, tone, notes, volume = 0.5) {
+    for (const [hz, at, length, loud] of notes) {
+      const t = c.currentTime + at;
+      const o2 = c.createOscillator();
+      const g = c.createGain();
+      o2.type = tone;
+      o2.frequency.value = hz;
+      g.gain.setValueAtTime(1e-4, t);
+      g.gain.exponentialRampToValueAtTime(loud * volume, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(1e-4, t + length);
+      o2.connect(g).connect(c.destination);
+      o2.start(t);
+      o2.stop(t + length + 0.02);
+    }
+  }
+  function run(tone, notes) {
+    if (muted) return;
+    try {
+      ctx ?? (ctx = new AudioContext());
+      const c = ctx;
+      if (c.state === "running") schedule(c, tone, notes);
+      else void c.resume().then(() => schedule(c, tone, notes)).catch(() => {
+      });
+    } catch {
+    }
+  }
+  var play = (name) => run(SOUNDS[name].tone, SOUNDS[name].notes);
+  function playStep(n) {
+    const scale = [C5, D5, E5, G5, A5];
+    run("triangle", [[scale[n % 5] * (1 + Math.floor(n % 10 / 5)), 0, 0.2, 0.4]]);
+  }
+  var isMuted = () => muted;
+  function setMuted(v) {
+    muted = v;
+    try {
+      localStorage.setItem(KEY2, v ? "tat" : "bat");
+    } catch {
+    }
+    if (!v) play("hint");
+  }
+  function listenForTaps() {
+    const f = (e) => {
+      const el = e.target?.closest?.("button, a");
+      if (el && !el.hasAttribute("data-quiet")) play("tap");
+    };
+    document.addEventListener("click", f, true);
+    return () => document.removeEventListener("click", f, true);
+  }
+
   // ../cau-vong-tri-thuc/src/data/grades.ts
   var GRADES = [
     { grade: 1, name: "Những bước chân đầu tiên", intro: "Làm quen chữ cái, đếm số và những từ ngữ đầu tiên.", bg: "bg-pink", text: "text-pink-text", ages: "6–7 tuổi" },
@@ -15252,19 +15344,32 @@
       stars
     ] });
   }
+  function SoundButton() {
+    const [off, setOff] = (0, import_react5.useState)(isMuted);
+    const Icon = off ? LuVolumeX : LuVolume2;
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", "data-quiet": true, "aria-pressed": !off, "aria-label": off ? "Bật âm thanh" : "Tắt âm thanh", title: off ? "Bật âm thanh" : "Tắt âm thanh", onClick: () => {
+      setMuted(!off);
+      setOff(!off);
+    }, className: `grid size-11 shrink-0 place-items-center rounded-full ${off ? "bg-[#f3ecdc]" : "bg-sky text-sky-text"}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { className: "size-6", "aria-hidden": "true" }) });
+  }
   function Header() {
     const [open, setOpen] = (0, import_react5.useState)(false);
     const { pathname } = useLocation();
     (0, import_react5.useEffect)(() => setOpen(false), [pathname]);
     const item = ({ isActive }) => `flex min-h-11 items-center rounded-full px-3.5 xl:px-2.5 font-display text-[17px] font-extrabold whitespace-nowrap ${isActive ? "bg-sky text-sky-text" : "hover:bg-[#f3ecdc]"}`;
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "sticky top-0 z-30 border-b-2 border-[#f0e6d2] bg-cream", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Wrap, { className: "flex min-h-[72px] items-center gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { to: "/", className: "flex items-center gap-2 font-display text-lg font-black leading-tight text-sky-text min-[400px]:text-xl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Wrap, { className: "flex min-h-[72px] items-center gap-3 xl:max-w-[1320px]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { to: "/", className: "flex items-center gap-2 font-display text-lg font-black leading-[1.15] text-sky-text min-[400px]:text-xl", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Logo, { className: "size-12 shrink-0" }),
-          "Cầu Vồng Tri Thức"
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "whitespace-nowrap", children: [
+            "Cầu Vồng",
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
+            "Tri Thức"
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("nav", { "aria-label": "Điều hướng chính", className: "ml-auto hidden items-center xl:flex", children: NAV.map(([to, t]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(NavLink, { to, end: to === "/", className: item, children: t }, to)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "ml-auto flex items-center gap-2 xl:ml-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "ml-auto flex items-center gap-1.5 sm:gap-2 xl:ml-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SoundButton, {}),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(StarCount, {}),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "hidden sm:block", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ButtonLink, { to: "/lop-hoc", className: "whitespace-nowrap", children: "Bắt đầu học" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "grid size-12 place-items-center rounded-full hover:bg-[#f3ecdc] xl:hidden", "aria-expanded": open, "aria-controls": "menu", "aria-label": open ? "Đóng menu" : "Mở menu", onClick: () => setOpen(!open), children: open ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LuX, { className: "size-7" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LuMenu, { className: "size-7" }) })
@@ -15304,6 +15409,7 @@
     ] });
   }
   function Layout({ children }) {
+    (0, import_react5.useEffect)(() => listenForTaps(), []);
     const { pathname } = useLocation();
     (0, import_react5.useEffect)(() => {
       window.scrollTo(0, 0);
@@ -16514,16 +16620,26 @@
     const total = cols * rows;
     const [on, setOn] = (0, import_react7.useState)(() => Array(total).fill(false));
     const n = on.filter(Boolean).length;
-    const lay = (i) => setOn((a) => a.map((v, k) => v || k === i));
-    const row = () => setOn((a) => {
-      const r = Math.floor(a.indexOf(false) / cols);
-      return a.map((v, k) => v || Math.floor(k / cols) === r);
-    });
+    const lay = (i) => {
+      if (on[i]) return;
+      if (n + 1 === total) play("done");
+      else playStep(n);
+      setOn((a) => a.map((v, k) => v || k === i));
+    };
+    const row = () => {
+      const r = Math.floor(on.indexOf(false) / cols);
+      if (on.every((v, k) => v || Math.floor(k / cols) === r)) play("done");
+      setOn((a) => {
+        const r2 = Math.floor(a.indexOf(false) / cols);
+        return a.map((v, k) => v || Math.floor(k / cols) === r2);
+      });
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: panel, children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "mx-auto grid w-full max-w-sm gap-1 rounded-2xl bg-[#b48a66] p-2", style: { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }, children: on.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         "button",
         {
           type: "button",
+          "data-quiet": true,
           "aria-pressed": v,
           "aria-label": `Ô hàng ${Math.floor(i / cols) + 1}, cột ${i % cols + 1}`,
           onClick: () => lay(i),
@@ -16593,12 +16709,17 @@
     const left = total - b.reduce((x, y) => x + y, 0);
     const even = b.every((n) => n === b[0]);
     const name = picLabel(item);
-    const move = (i, d) => setB((a) => a.map((n, k) => k === i ? n + d : n));
+    const move = (i, d) => {
+      const after = b.map((n, k) => k === i ? n + d : n);
+      if (left - d === 0 && after.every((n) => n === after[0])) play("done");
+      else playStep(after[i]);
+      setB((a) => a.map((n, k) => k === i ? n + d : n));
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: panel, children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "flex min-h-14 flex-wrap justify-center gap-1.5", children: Array.from({ length: left }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Picture, { name: item, decorative: true, className: "size-11" }, i)) }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "mt-4 flex flex-wrap justify-center gap-3", children: b.map((n, i) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "grid w-26 justify-items-center gap-1.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !left, onClick: () => move(i, 1), "aria-label": `Thả một quả ${name} vào giỏ ${i + 1}, đang có ${n} quả`, className: "flex h-26 w-full flex-wrap content-center justify-center gap-0.5 rounded-b-[36px] rounded-t-xl border-4 border-[#dcae79] bg-[#fdf0dc] p-1 enabled:hover:bg-sun", children: Array.from({ length: n }, (_, k) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Picture, { name: item, decorative: true, className: n > 4 ? "size-5" : "size-8" }, k)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !n, onClick: () => move(i, -1), className: "min-h-11 rounded-full px-3 text-[15px] font-semibold underline underline-offset-4 disabled:invisible", children: "Lấy ra 1" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", "data-quiet": true, disabled: !left, onClick: () => move(i, 1), "aria-label": `Thả một quả ${name} vào giỏ ${i + 1}, đang có ${n} quả`, className: "flex h-26 w-full flex-wrap content-center justify-center gap-0.5 rounded-b-[36px] rounded-t-xl border-4 border-[#dcae79] bg-[#fdf0dc] p-1 enabled:hover:bg-sun", children: Array.from({ length: n }, (_, k) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Picture, { name: item, decorative: true, className: n > 4 ? "size-5" : "size-8" }, k)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", "data-quiet": true, disabled: !n, onClick: () => move(i, -1), className: "min-h-11 rounded-full px-3 text-[15px] font-semibold underline underline-offset-4 disabled:invisible", children: "Lấy ra 1" })
       ] }, i)) }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "mt-2 text-center text-lg", "aria-live": "polite", children: left ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
         "Còn ",
@@ -16659,12 +16780,14 @@
     function submit() {
       if (!ready || locked) return;
       if (isRight()) {
+        play("correct");
         setStatus("right");
         setActive(null);
         onDone("star", tries);
         return;
       }
       if (q.type === "write") setIssue(writingIssue(v.text, q.minWords));
+      play("tryAgain");
       setTries(tries + 1);
       setStatus("wrong");
       if (tries >= 1) setHint(true);
@@ -16675,6 +16798,7 @@
       if (q.type !== "write") setV(BLANK);
     }
     function reveal() {
+      play("hint");
       setStatus("revealed");
       onDone("seen", tries);
     }
@@ -16823,12 +16947,15 @@
         status === "wrong" && q.type !== "write" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Button, { onClick: retry, children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(LuRotateCcw, { className: "size-5", "aria-hidden": "true" }),
           "Thử lại"
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Button, { onClick: submit, disabled: !ready || locked, children: "Kiểm tra" }),
-        !hint && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Button, { tone: "quiet", onClick: () => setHint(true), children: [
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Button, { "data-quiet": true, onClick: submit, disabled: !ready || locked, children: "Kiểm tra" }),
+        !hint && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Button, { tone: "quiet", "data-quiet": true, onClick: () => {
+          play("hint");
+          setHint(true);
+        }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(LuLightbulb, { className: "size-5", "aria-hidden": "true" }),
           "Gợi ý"
         ] }),
-        tries >= 3 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Button, { tone: "quiet", onClick: reveal, children: "Xem lời giải" })
+        tries >= 3 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Button, { tone: "quiet", "data-quiet": true, onClick: reveal, children: "Xem lời giải" })
       ] })
     ] });
   }
@@ -16988,7 +17115,10 @@
       setRound(round + 1);
     };
     const next = () => {
-      if (i + 1 >= qs.length) saveGame(`${game.id}-${level}`, score);
+      if (i + 1 >= qs.length) {
+        play("done");
+        saveGame(`${game.id}-${level}`, score);
+      }
       setI(i + 1);
       setOk(false);
     };
@@ -17390,7 +17520,10 @@
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "rounded-3xl bg-sun p-6 text-center", children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Badge, { picture: lesson.badge.picture, name: lesson.badge.name, earned: false, className: "mx-auto w-40" }),
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "mt-3 mb-5 text-lg", children: "Em đã trả lời hết các câu đố. Phần thưởng đang chờ em!" }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { onClick: () => p.finish(lesson.id), children: "Nhận huy hiệu" })
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { "data-quiet": true, onClick: () => {
+        play("badge");
+        p.finish(lesson.id);
+      }, children: "Nhận huy hiệu" })
     ] });
   }
   function Reader({ lesson }) {
